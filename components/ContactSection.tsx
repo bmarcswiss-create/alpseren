@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { LogoComplet } from '@/components/Logo'
+import { legal } from '@/lib/legal'
 import { translations, type Lang } from '@/lib/translations'
 
 interface Props { lang: Lang }
@@ -133,6 +135,55 @@ export default function ContactSection({ lang }: Props) {
           backgroundColor: 'rgba(194,155,109,0.3)',
           margin:          '0 auto 3rem',
         }} />
+
+        {/* Réassurance : qui répond, sous quel délai, contact direct */}
+        <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+          <p style={{
+            fontFamily:    'var(--f-editorial)',
+            fontWeight:    300,
+            fontStyle:     'italic',
+            fontSize:      'clamp(20px, 2.4vw, 24px)',
+            lineHeight:    1.4,
+            letterSpacing: '-0.005em',
+            color:         'var(--cream)',
+            textWrap:      'balance',
+          }}>
+            {t.promise}
+          </p>
+          <p style={{
+            fontFamily:    'var(--f-system)',
+            fontWeight:    300,
+            fontSize:      '14px',
+            lineHeight:    1.75,
+            color:         'var(--cream-72)',
+            maxWidth:      '400px',
+            margin:        '1rem auto 0',
+          }}>
+            {t.confidentiality}
+          </p>
+          <p style={{
+            fontFamily:    'var(--f-system)',
+            fontWeight:    300,
+            fontSize:      '14px',
+            lineHeight:    1.75,
+            color:         'var(--cream-72)',
+            marginTop:     '1.25rem',
+          }}>
+            {t.direct}{' '}
+            <a href={`mailto:${legal.email}`} className="contact-link">{legal.email}</a>
+          </p>
+          <p style={{
+            fontFamily:    'var(--f-system)',
+            fontWeight:    500,
+            fontSize:      '11px',
+            letterSpacing: '0.20em',
+            textTransform: 'uppercase',
+            color:         'var(--beige)',
+            marginTop:     '1.75rem',
+          }}>
+            Benjamin · ALPSEREN
+          </p>
+        </div>
 
         {sent ? (
           <p style={{
@@ -286,19 +337,16 @@ export default function ContactSection({ lang }: Props) {
               <label htmlFor="acceptance" style={{
                 fontFamily:    'var(--f-system)',
                 fontWeight:    300,
-                fontSize:      '11px',
+                fontSize:      '12px',
                 letterSpacing: '0.04em',
-                color:         'var(--cream-50)',
+                color:         'var(--cream-72)',
                 lineHeight:    1.7,
                 cursor:        'pointer',
               }}>
                 {t.acceptancePrefix}{' '}
-                <a
-                  href="/confidentialite"
-                  style={{ color: 'rgba(194,155,109,0.7)', borderBottom: '1px solid rgba(194,155,109,0.3)' }}
-                >
+                <Link href="/confidentialite" target="_blank" className="contact-link">
                   {t.acceptanceLink}
-                </a>
+                </Link>
               </label>
             </div>
 
@@ -329,16 +377,18 @@ export default function ContactSection({ lang }: Props) {
             </button>
 
             {error && (
-              <p style={{
+              <p role="alert" style={{
                 textAlign:     'center',
                 marginTop:     '1.5rem',
                 fontFamily:    'var(--f-system)',
                 fontWeight:    300,
-                fontSize:      '12px',
-                color:         'var(--cream-50)',
+                fontSize:      '13px',
+                lineHeight:    1.7,
+                color:         'var(--cream)',
                 letterSpacing: '0.02em',
               }}>
-                {lang === 'fr' ? 'Une erreur est survenue.' : 'An error occurred.'}
+                {t.error}{' '}
+                <a href={`mailto:${legal.email}`} className="contact-link">{legal.email}</a>
               </p>
             )}
           </form>
@@ -350,25 +400,34 @@ export default function ContactSection({ lang }: Props) {
             className="footer-logo-img"
             style={{ width: '120px', height: 'auto', margin: '0 auto', opacity: 0.55 }}
           />
+          <nav aria-label={t.legalNotice} className="footer-text-sm" style={{
+            display:        'flex',
+            justifyContent: 'center',
+            flexWrap:       'wrap',
+            gap:            '0.5rem 1.75rem',
+            marginTop:      '1.5rem',
+            fontFamily:     'var(--f-system)',
+            fontWeight:     500,
+            fontSize:       '11px',
+            letterSpacing:  '0.20em',
+            textTransform:  'uppercase',
+          }}>
+            <Link href="/mentions-legales" className="contact-link" style={{ color: 'var(--cream-72)', padding: '0.35rem 0' }}>
+              {t.legalNotice}
+            </Link>
+            <Link href="/confidentialite" className="contact-link" style={{ color: 'var(--cream-72)', padding: '0.35rem 0' }}>
+              {t.privacy}
+            </Link>
+          </nav>
           <p className="footer-text-sm" style={{
             fontFamily:    'var(--f-system)',
             fontWeight:    300,
-            fontSize:      '9px',
-            color:         'var(--cream-38)',
+            fontSize:      '11px',
+            color:         'var(--cream-72)',
             letterSpacing: '0.04em',
             marginTop:     '1rem',
           }}>
-            © 2026 ALPSEREN. Tous droits réservés.
-          </p>
-          <p className="footer-text-sm" style={{
-            fontFamily:    'var(--f-system)',
-            fontWeight:    300,
-            fontSize:      '9px',
-            color:         'var(--cream-38)',
-            letterSpacing: '0.04em',
-            marginTop:     '0.4rem',
-          }}>
-            Genève, Suisse
+            © 2026 ALPSEREN · {legal.city} · {t.rights}
           </p>
         </footer>
       </div>
