@@ -3,10 +3,10 @@
 
 export const legal = {
   brand:        'ALPSEREN',
-  // Activité pas encore constituée en société : exploitée par une personne physique.
-  // À compléter : nom de famille du responsable (exigé par la nLPD, art. 19).
+  // Activité pas encore constituée en société. Choix délibéré : aucun nom de famille
+  // ni adresse personnelle publiés ; le contact passe par l'email.
   operator:     'Benjamin',
-  // À compléter : adresse postale. Laissée vide, elle n'est pas affichée.
+  // Laissée vide, elle n'est pas affichée.
   postalAddress: '',
   city:         'Genève, Suisse',
   email:        'contact@alpseren.ch',
