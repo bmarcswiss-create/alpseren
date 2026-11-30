@@ -48,7 +48,8 @@ export default function ContactSection({ lang }: Props) {
   }
   const sInp: React.CSSProperties  = { ...base, width: '100%' }
   const sSel: React.CSSProperties  = { ...base, width: '100%', cursor: 'pointer', appearance: 'none' }
-  const sRow: React.CSSProperties  = { ...base, flex: 1 }
+  // minWidth 0 : sans lui, un input garde sa largeur intrinsèque (~200px) et élargit la page sur mobile
+  const sRow: React.CSSProperties  = { ...base, flex: 1, minWidth: 0 }
   const sNpa: React.CSSProperties  = { ...base, width: '80px', flexShrink: 0 }
   const optS: React.CSSProperties  = { background: '#1d1916' }
   const mb:   React.CSSProperties  = { marginBottom: '1.2rem' }

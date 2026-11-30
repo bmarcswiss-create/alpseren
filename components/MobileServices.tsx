@@ -60,12 +60,14 @@ export default function MobileServices({ lang }: Props) {
     <div style={{ height: '1px', backgroundColor: 'var(--rule)', margin: '0 2rem' }} />
   )
 
-  const blockCenter: React.CSSProperties = { textAlign: 'center', color: '#e8e1d2' }
+  const blockCenter: React.CSSProperties = { textAlign: 'center', color: '#e8e1d2', maxWidth: '640px', margin: '0 auto' }
 
   return (
     <div
       className="lg:hidden"
-      style={{ backgroundColor: '#14110e' }}
+      // Au-dessus des couches fixes (vidéo z-5, hero z-10) : les services restent lisibles
+      // même si la séquence d'images n'a pas fini de charger.
+      style={{ backgroundColor: '#14110e', position: 'relative', zIndex: 30 }}
     >
       {/* Bloc 1 — 01 / Estate Management */}
       <div style={{ ...blockCenter, padding: '4rem 1.5rem' }}>

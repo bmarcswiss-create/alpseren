@@ -178,6 +178,11 @@ body {
   .footer-text-sm {
     font-size: 11px !important;
   }
+
+  /* 16px minimum : iOS zoome sur tout champ plus petit au focus */
+  .contact-input {
+    font-size: 16px !important;
+  }
   .contact-footer {
     padding-bottom: 3rem !important;
   }
@@ -329,6 +334,14 @@ body {
   transition:      border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .contact-link:hover { border-bottom-color: var(--beige); }
+
+/* Cibles tactiles FR / EN : ~44px sans décaler la mise en page */
+@media (pointer: coarse) {
+  .header-lang-btn {
+    padding: 14px 6px !important;
+    margin:  -14px -6px !important;
+  }
+}
 
 /* Placeholders formulaire contact */
 .contact-input::placeholder {
