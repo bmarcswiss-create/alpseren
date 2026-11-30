@@ -15,7 +15,7 @@ description: Interfaces ALPSEREN — conciergerie privée Genève. Next.js 16 + 
 | Domaines | alpseren.com · alpseren.ch |
 | Baseline logo | PRIVATE ESTATE & LIFESTYLE |
 | Langue | Bilingue FR/EN, FR par défaut |
-| Structure | One-page uniquement |
+| Structure | One-page + pages légales (`/mentions-legales`, `/confidentialite`) |
 
 ## 1. Services Réels
 
@@ -23,18 +23,16 @@ description: Interfaces ALPSEREN — conciergerie privée Genève. Next.js 16 + 
 
 **Lifestyle Services** : Soins aux animaux, transport de chevaux, services sur-mesure, coordination quotidien
 
-## 2. Palette Stricte
+## 2. Charte
 
-- `#C29B6D` → logo & accents discrets uniquement
-- `#2D2926` → textes & UI (jamais #000000)
-- `#F9F9F9` → fond (jamais #ffffff)
+Palette, typographies et composants : charte de `CLAUDE.md` (tokens dans `app/globals.css`).
 
 ## 3. Stack
 
 - Next.js 16 + Tailwind CSS v4 + TypeScript
 - GSAP + Lenis pour scroll
 - Tailwind config dans globals.css via @theme (pas de tailwind.config.ts)
-- /public/logo.png · /public/frames/frame_0001.webp…frame_0241.webp
+- `components/Logo.tsx` · /public/frames/frame_0001.webp…frame_0241.webp
 
 ## 4. Structure One-Page
 
@@ -42,7 +40,7 @@ Header → Hero → Canvas scroll vidéo → Estate Management → Lifestyle Ser
 
 ## 5. Formulaire Contact
 
-Champs : Prénom & Nom / Email / Message / Bouton envoi (style texte ALPSEREN)
+Champs : voir `components/ContactForm.tsx`
 
 ## 6. Contenu FR/EN
 
@@ -53,7 +51,6 @@ Champs : Prénom & Nom / Email / Message / Bouton envoi (style texte ALPSEREN)
 ## 7. Règles Absolues
 
 - ALPSEREN toujours en MAJUSCULES
-- Cinzel pour titres, Montserrat Light (300) pour tout le reste
 - Zéro bouton coloré — liens texte uniquement
 - Zéro emoji, zéro icône décorative
 - Padding minimum py-16 par section

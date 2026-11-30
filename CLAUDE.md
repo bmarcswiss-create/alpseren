@@ -161,8 +161,8 @@ aux CTA de navigation — ceux-ci restent des liens texte.
   - `LogoComplet` (symbole + ALPSEREN + baseline PRIVATE ESTATE & LIFESTYLE)
   - `LogoSymbol` (symbole seul — favicon, icône compacte)
 - Variants : `light` (texte `#e8e1d2`) et `dark` (texte `#443f3e`)
-- Favicon : `app/icon.svg` (SVG fond sombre, auto-découvert par Next.js)
-- Apple touch icon : `app/apple-icon.tsx` (180×180 PNG généré via ImageResponse)
+- Favicon : `app/icon.tsx` (32×32 PNG généré via ImageResponse, auto-découvert par Next.js)
+- Apple touch icon : `app/apple-icon.png` (auto-découvert par Next.js)
 - **Ne jamais modifier les paths SVG** — source de vérité = fichiers `public/ALPSEREN_*.svg`
 
 ---
@@ -189,7 +189,7 @@ aux CTA de navigation — ceux-ci restent des liens texte.
 ## Stack technique
 
 - Next.js 16 + Tailwind CSS v4 + TypeScript
-- Polices : `next/font/google` → `Cinzel`, `Cormorant_Garamond`, `Inter`
-- Animations : `gsap` + `@gsap/ScrollTrigger` + `lenis`
+- Polices : `next/font/google` → `Cinzel`, `Cormorant_Garamond`, `Inter`, `Montserrat` (logo SVG)
+- Animations : `gsap` (import `gsap/ScrollTrigger`) + `lenis`
 - Email : `resend` (route `/api/contact`)
-- Icônes `/public/icons/` : `apple-touch-icon.png` 180×180, `favicon-32x32.png`, `favicon-192x192.png`
+- Icônes `/public/icons/` : `apple-touch-icon.png` 180×180

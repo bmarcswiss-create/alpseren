@@ -24,7 +24,7 @@ Lire **`alpseren-frontend-design`** en complément. Toutes les règles de marque
 ## 1. Architecture Fichiers
 
 ```
-alpseren-v2/
+alpseren/
 ├── app/
 │   ├── globals.css
 │   ├── layout.tsx
@@ -38,7 +38,7 @@ alpseren-v2/
 ├── lib/
 │   └── translations.ts    ← textes FR + EN
 └── public/
-    ├── logo.png
+    ├── ALPSEREN_*.svg     ← sources logo (inline dans components/Logo.tsx)
     └── frames/            ← 241 fichiers WebP
 ```
 
@@ -48,7 +48,7 @@ alpseren-v2/
 
 ```
 [0%]      HERO
-          Logo ALPSEREN centré, fond #F9F9F9
+          Logo ALPSEREN centré, fond --night
           Tagline FR: "L'Excellence du Quotidien"
           Tagline EN: "Everyday Excellence"
           Scroll indicator "Découvrir ↓"
@@ -68,7 +68,7 @@ alpseren-v2/
 [35→50%] Section Lifestyle Services (droite)
           Animation : slide-left
 
-[55→70%] Overlay sombre #2D2926 (opacity 0.88)
+[55→70%] Overlay sombre --night (opacity 0.88)
           Marquee : "ESTATE MANAGEMENT · LIFESTYLE SERVICES · ALPSEREN ·"
           Opacity marquee : 0.08
 
@@ -139,106 +139,7 @@ Email   : contact@alpseren.com
 
 ## 4. VideoCanvas.tsx — Logique Scroll
 
-```tsx
-'use client'
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
-
-gsap.registerPlugin(ScrollTrigger)
-
-const FRAME_COUNT = 241
-const FRAME_PATH = (n: number) =>
-  `/frames/frame_${String(n).padStart(4, '0')}.webp`
-
-export default function VideoCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-
-  useEffect(() => {
-    const canvas = canvasRef.current!
-    const ctx = canvas.getContext('2d')!
-    const frames: HTMLImageElement[] = new Array(FRAME_COUNT)
-    let loadedCount = 0
-    let currentFrame = 0
-
-    // Lenis connecté à GSAP
-    const lenis = new Lenis()
-    lenis.on('scroll', ScrollTrigger.update)
-    gsap.ticker.add((time) => lenis.raf(time * 1000))
-    gsap.ticker.lagSmoothing(0)
-
-    function resize() {
-      canvas.width  = window.innerWidth
-      canvas.height = window.innerHeight
-    }
-    resize()
-    window.addEventListener('resize', resize)
-
-    function drawFrame(index: number) {
-      const img = frames[index]
-      if (!img) return
-      const { width: cw, height: ch } = canvas
-      const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight)
-      const dw = img.naturalWidth  * scale
-      const dh = img.naturalHeight * scale
-      ctx.clearRect(0, 0, cw, ch)
-      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh)
-    }
-
-    function initScroll() {
-      const container = document.getElementById('scroll-container')!
-      ScrollTrigger.create({
-        trigger: container,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true,
-        onUpdate(self) {
-          const index = Math.min(
-            Math.floor(self.progress * FRAME_COUNT),
-            FRAME_COUNT - 1
-          )
-          if (index !== currentFrame) {
-            currentFrame = index
-            requestAnimationFrame(() => drawFrame(currentFrame))
-          }
-        }
-      })
-    }
-
-    function loadOne(i: number) {
-      const img = new Image()
-      img.onload = () => {
-        frames[i] = img
-        loadedCount++
-        if (loadedCount === FRAME_COUNT) initScroll()
-      }
-      img.src = FRAME_PATH(i + 1)
-    }
-
-    // Phase 1 : 10 premières frames immédiatement
-    for (let i = 0; i < 10; i++) loadOne(i)
-    // Phase 2 : reste en arrière-plan
-    setTimeout(() => {
-      for (let i = 10; i < FRAME_COUNT; i++) loadOne(i)
-    }, 150)
-
-    return () => {
-      lenis.destroy()
-      ScrollTrigger.killAll()
-      window.removeEventListener('resize', resize)
-    }
-  }, [])
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 w-full h-full"
-      style={{ zIndex: 0 }}
-    />
-  )
-}
-```
+Implémentation de référence : `components/VideoCanvas.tsx` (Lenis branché sur le ticker GSAP, chargement des frames en deux phases, ScrollTrigger `scrub`).
 
 ---
 
@@ -246,11 +147,11 @@ export default function VideoCanvas() {
 
 | Générique | ALPSEREN |
 |---|---|
-| Couleurs libres | #F9F9F9 / #2D2926 / #C29B6D uniquement |
-| Typo libre | Cinzel + Montserrat Light |
+| Couleurs libres | Tokens de la charte `CLAUDE.md` uniquement |
+| Typo libre | Cinzel (logotype) · Cormorant Garamond · Inter |
 | Hero heading 12rem+ | 5–7rem — luxe discret |
 | Marquee visible | opacity 0.08 — subliminal |
-| Overlay sombre | #2D2926 à 0.88, jamais #000000 |
+| Overlay sombre | --night à 0.88, jamais #000000 |
 | CTA bouton | Lien texte + underline #C29B6D |
 | Stats | Retirées — pas de chiffres validés |
 | One-page | Oui — tout sur une seule page |
@@ -264,9 +165,9 @@ export default function VideoCanvas() {
 - [ ] GSAP ScrollTrigger connecté à Lenis
 - [ ] Canvas fixed, z-index 0
 - [ ] Sections en position absolute sur le canvas
-- [ ] Overlay #2D2926, jamais #000000
+- [ ] Overlay --night, jamais #000000
 - [ ] Marquee opacity 0.08
 - [ ] CTA final persist — ne disparaît jamais
-- [ ] Formulaire : Nom / Email / Message uniquement
+- [ ] Formulaire : champs de `components/ContactForm.tsx`
 - [ ] Bilingue FR/EN dans lib/translations.ts
 - [ ] Mobile : texte avec fond rgba(45,41,38,0.82)
