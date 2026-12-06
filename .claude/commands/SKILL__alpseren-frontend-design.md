@@ -36,7 +36,7 @@ Palette, typographies et composants : charte de `CLAUDE.md` (tokens dans `app/gl
 
 ## 4. Structure One-Page
 
-Header → Hero → Canvas scroll vidéo → Estate Management → Lifestyle Services → Contact → Footer
+Voir `app/page.tsx` (ordre et rôle des sections).
 
 ## 5. Formulaire Contact
 

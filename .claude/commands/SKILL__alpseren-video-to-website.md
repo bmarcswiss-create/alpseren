@@ -32,7 +32,7 @@ alpseren/
 ├── components/
 │   ├── Header.tsx         ← logo + nav + switcher FR/EN
 │   ├── Hero.tsx           ← section initiale plein écran
-│   ├── VideoCanvas.tsx    ← canvas scroll-driven
+│   ├── VideoPhone.tsx     ← canvas des frames dans un iPhone (316×644)
 │   ├── ScrollSections.tsx ← sections superposées
 │   └── ContactForm.tsx    ← formulaire de contact
 ├── lib/
@@ -73,7 +73,7 @@ alpseren/
           Opacity marquee : 0.08
 
 [72→88%] Section Contact (centré)
-          Formulaire : Nom / Email / Message / Envoyer
+          Formulaire : champs de `components/ContactForm.tsx`
           Animation : fade-up
 
 [90→100%] CTA Final (persist)
@@ -124,13 +124,13 @@ Body    : Animal care, horse transport, bespoke services.
 ```
 FR:
 Label   : 03 / Contact
-Fields  : Prénom & Nom / Email / Message
+Fields  : voir components/ContactForm.tsx et lib/translations.ts
 Button  : Envoyer
 Email   : contact@alpseren.com
 
 EN:
 Label   : 03 / Contact
-Fields  : Full Name / Email / Message
+Fields  : see components/ContactForm.tsx and lib/translations.ts
 Button  : Send
 Email   : contact@alpseren.com
 ```
@@ -139,7 +139,7 @@ Email   : contact@alpseren.com
 
 ## 4. VideoCanvas.tsx — Logique Scroll
 
-Implémentation de référence : `components/VideoCanvas.tsx` (Lenis branché sur le ticker GSAP, chargement des frames en deux phases, ScrollTrigger `scrub`).
+Implémentation de référence : `components/VideoPhone.tsx` (utilisé par `app/page.tsx`).
 
 ---
 
@@ -154,7 +154,7 @@ Implémentation de référence : `components/VideoCanvas.tsx` (Lenis branché su
 | Overlay sombre | --night à 0.88, jamais #000000 |
 | CTA bouton | Lien texte + underline #C29B6D |
 | Stats | Retirées — pas de chiffres validés |
-| One-page | Oui — tout sur une seule page |
+| One-page | Oui, plus les pages légales (`/mentions-legales`, `/confidentialite`) |
 
 ---
 
